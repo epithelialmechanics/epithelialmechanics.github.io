@@ -49,6 +49,7 @@ images2:
   - {path: /assets/people/Raghavan_Thiagarajan.png, name: "Raghavan Thiagarajan", affiliation: "...", origin: "Copenhagen, Denmark"} 
   - {path: /assets/people/Ronja_Houtekamer.png, name: "Ronja Houtekamer", affiliation: "...", origin: "Münster, Germany"}
   - {path: /assets/people/Sayuki_Hirano.png, name: "Sayuki Hirano", affiliation: "...", origin: "Kyoto, Japan"}
+  - {path: /assets/people/Sadjad_Arzash.png, name: "Sadjad Arzash", affiliation: "...", origin: "Atlanta, USA"}
   - {path: /assets/people/Tom_Golde.png, name: "Tom Golde", affiliation: "...", origin: "Barcelona, Spain"}
   - {path: /assets/people/Valeria_Venturini.png, name: "Valeria Venturini", affiliation: "...", origin: "Barcelona, Spain"}
   - {path: /assets/people/Vina_Putra.png, name: "Vina Putra", affiliation: "...", origin: "Sydney, Australia"}
