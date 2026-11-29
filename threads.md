@@ -5,6 +5,7 @@ description: Discover our mini-review threads across various research fields.
 permalink: /threads/
 wide: true
 images: 
+  - {path: /assets/threads/20261129.png, caption: "About tissues that learn ", description: "by Sadjad Arzash", date: "29/11/2026", bluesky: https://bsky.app/profile/epimechfc.bsky.social/post/3n3gqrbvj7s2e}
   - {path: /assets/threads/20261108.png, caption: "About YAP ", description: "by Nimesh Chahare", date: "08/11/2026", bluesky: https://bsky.app/profile/epimechfc.bsky.social/post/3mzrwyi47of2t}
   - {path: /assets/threads/20261018.png, caption: "About fluid flow ", description: "by Nimesh Chahare", date: "18/10/2026", bluesky: https://bsky.app/profile/epimechfc.bsky.social/post/3my5u7hvokl2g}
   - {path: /assets/threads/20260927.png, caption: "About theory of biological patterns ", description: "by Benjamin Swedlund", date: "27/09/2026", bluesky: https://bsky.app/profile/epimechfc.bsky.social/post/3mwiox4j4kj2k}
