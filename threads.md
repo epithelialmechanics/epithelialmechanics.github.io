@@ -31,7 +31,7 @@ images:
   - {path: /assets/threads/20250720.png, caption: "About in vivo measurements ", description: "by Arthur Michaut", date: "20/07/2025", bluesky: https://bsky.app/profile/epimechfc.bsky.social/post/3luevq5azf62i}
   - {path: /assets/threads/20250629.png, caption: "About epithelial morphogenesis ", description: "by Neha Ghosh", date: "29/06/2025", bluesky: https://bsky.app/profile/epimechfc.bsky.social/post/3lsq2ypalhs2p}
   - {path: /assets/threads/20250608.png, caption: "About image analysis software ", description: "by Julia Eckert", date: "08/06/2025", bluesky: https://bsky.app/profile/epimechfc.bsky.social/post/3lr3c5eoyd22p}
-  - {path: /assets/threads/20250511.png, caption: "About fluid-like and solid-like tissues ", description: "by Julia Eckert & Nimesh Chahar", date: "11/05/2025", bluesky: https://bsky.app/profile/epimechfc.bsky.social/post/3lovjbjgagc2l}
+  - {path: /assets/threads/20250511.png, caption: "About fluid-like and solid-like tissues ", description: "by Julia Eckert & Nimesh Chahare", date: "11/05/2025", bluesky: https://bsky.app/profile/epimechfc.bsky.social/post/3lovjbjgagc2l}
   - {path: /assets/threads/20250420.png, caption: "About epithelial/mesenchymal collective cell migration ", description: "by Maik Bischoff", date: "20/04/2025", bluesky: https://bsky.app/profile/epimechfc.bsky.social/post/3lna4yoorbk2p}
   - {path: /assets/threads/20250330.png, caption: "About mechanochemical ERK activity waves ", description: "by Lara Hundsdorfer", date: "30/03/2025", bluesky: https://bsky.app/profile/epimechfc.bsky.social/post/3lllen63hxs2s}
   - {path: /assets/threads/20250309.png, caption: "About tricellular vertices ", description: "by Kate Cavanaugh", date: "09/03/2025", bluesky: https://bsky.app/profile/epimechfc.bsky.social/post/3ljwgtshjhk2i}
@@ -76,15 +76,22 @@ images:
 ---
 
 
+<div class="thread-search" role="search" hidden>
+  <input type="search" id="thread-search" placeholder="Search by topic, author or year" aria-label="Search threads by topic, author or year" autocomplete="off">
+  <p id="thread-search-status" role="status"></p>
+</div>
+
 <div class="gallery">
   {% for image in page.images %}
-    <div class="gallery-item">
+    {%- assign d = image.date | split: "/" -%}
+    {%- assign date = d[2] | append: "-" | append: d[1] | append: "-" | append: d[0] %}
+    <div class="gallery-item" data-date="{{ date | date: "%B" }} {{ image.date }}">
       <a href="{{ site.baseurl }}{{ image.bluesky }}">
         <img src="{{ site.baseurl }}{{ image.path }}" alt="Thread: {{ image.caption | strip }} {{ image.description }}" width="394" height="394" loading="lazy" decoding="async"/>
       </a>
       <div class="image-caption"><a href="{{ site.baseurl }}{{ image.bluesky }}">{{ image.caption }}</a></div>
-      <div class="image-description">{{ image.description | newline_to_br }}</div>
-      <div class="image-description">({{ image.date }}) </div>
+      <div class="image-description">{{ image.description | remove_first: "by " | newline_to_br }}</div>
+      <div class="image-description">{{ date | date: "%-d %b %Y" }}</div>
       <!--
       <div class="image-description"> <a href="{{ site.baseurl }}{{ image.bluesky }}">Bluesky</a> ({{ image.date }}) </div>
       -->
@@ -95,7 +102,58 @@ images:
 
 
 
+<script>
+  (function () {
+    const input = document.getElementById('thread-search');
+    const status = document.getElementById('thread-search-status');
+    // Ignore case and accents, so "ines" finds "Inés"
+    const normalize = (text) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const threads = Array.from(document.querySelectorAll('.gallery-item'), (element) => ({
+      element,
+      // data-date adds the full month name and DD/MM/YYYY to the searchable text
+      text: normalize(element.textContent + ' ' + element.dataset.date)
+    }));
+
+    function filter() {
+      const words = normalize(input.value).split(/\s+/).filter(Boolean);
+      let count = 0;
+      threads.forEach(({ element, text }) => {
+        const match = words.every((word) => text.includes(word));
+        element.hidden = !match;
+        if (match) count++;
+      });
+      if (!words.length) status.textContent = '';
+      else if (!count) status.textContent = 'No threads found';
+      else status.textContent = count + (count === 1 ? ' thread' : ' threads') + ' found';
+    }
+
+    input.addEventListener('input', filter);
+    // The search bar only works with JavaScript, so it stays hidden without it
+    input.parentElement.hidden = false;
+    filter();
+  })();
+</script>
+
 <style>
+  .thread-search {
+    max-width: 28rem;
+    margin: 0 auto 1.5rem;
+    text-align: center;
+  }
+
+  .thread-search input {
+    width: 100%;
+    margin: 0;
+  }
+
+  .thread-search p {
+    min-height: 1.5em;
+    margin: 0.5rem 0 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--text-light);
+  }
+
   /* 1 per row on phones, 3 on tablets, 4 on desktop */
   .gallery {
     display: grid;
